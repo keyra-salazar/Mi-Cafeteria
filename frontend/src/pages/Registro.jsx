@@ -13,17 +13,15 @@ function Registro() {
     e.preventDefault();
 
     try {
-      // Mandamos los datos al backend
       const respuesta = await axios.post('http://localhost:3000/api/users/register', {
         nombre,
         email,
         password,
-        role: 'cliente' // Por defecto registramos clientes de la cafetería
+        role: 'cliente' 
       });
 
       setMensaje(respuesta.data.msg);
       
-      // Esperamos 2 segundos para que el usuario lea el mensaje de éxito y lo mandamos al login
       setTimeout(() => {
         navigate('/login');
       }, 2000);

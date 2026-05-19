@@ -18,7 +18,6 @@ router.post('/', async (req, res) => {
   try {
     const { nombre, descripcion, precio, categoria, imagen } = req.body;
 
-    // Validación básica para que no envíen campos vacíos
     if (!nombre || !descripcion || !precio) {
       return res.status(400).json({ msg: 'Por favor, llena los campos obligatorios.' });
     }

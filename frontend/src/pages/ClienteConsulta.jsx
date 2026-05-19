@@ -110,9 +110,9 @@ function ClienteConsulta() {
 const estilos = {
   contenedorPrincipal: {
     fontFamily: "'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-    backgroundColor: '#faf7f2', // Blanco crema cálido
+    backgroundColor: '#faf7f2', 
     minHeight: '100vh',
-    color: '#3d2514', // Café oscuro noble
+    color: '#3d2514',
     margin: 0,
     padding: 0,
   },
@@ -164,7 +164,7 @@ const estilos = {
   },
   cuerpo: {
   width: '100%',
-  maxWidth: '1400px', // Aumentamos para pantallas más grandes
+  maxWidth: '1400px',
   margin: '0 auto',
   padding: '40px 20px',
   },

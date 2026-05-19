@@ -16,7 +16,7 @@ const RutaProtegida = ({ children, rolPermitido }) => {
   }
 
   if (rolPermitido && userRole !== rolPermitido) {
-    return <Navigate to="/login" />; // O a una página de "No autorizado"
+    return <Navigate to="/login" />; 
   }
 
   return children;

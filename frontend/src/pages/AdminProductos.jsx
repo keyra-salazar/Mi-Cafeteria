@@ -25,7 +25,6 @@ function AdminProductos() {
     }
   };
 
-  // Cargar los productos automáticamente al abrir la pantalla
   useEffect(() => {
     cargarProductos();
   }, []);
@@ -43,12 +42,10 @@ function AdminProductos() {
 
       setMensaje(respuesta.data.msg);
       
-      // Limpiar los campos del formulario
       setNombre('');
       setDescripcion('');
       setPrecio('');
       
-      // Recargar la lista para que aparezca el nuevo producto de inmediato
       cargarProductos();
 
     } catch (error) {
@@ -62,7 +59,7 @@ function AdminProductos() {
 
   // 3. Función para cerrar sesión
   const cerrarSesion = () => {
-    localStorage.clear(); // Borra el token y el rol
+    localStorage.clear(); 
     navigate('/login');
   };
 

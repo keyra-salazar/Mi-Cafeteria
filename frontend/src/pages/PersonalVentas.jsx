@@ -19,7 +19,6 @@ function PersonalVentas() {
 
   useEffect(() => {
     cargarOrdenes();
-    // Opcional: Hacer que la pantalla se refresque sola cada 10 segundos para ver pedidos nuevos
     const intervalo = setInterval(cargarOrdenes, 10000);
     return () => clearInterval(intervalo);
   }, []);
@@ -30,7 +29,6 @@ function PersonalVentas() {
       const respuesta = await axios.put(`http://localhost:3000/api/orders/${id}`);
       setMensaje(respuesta.data.msg);
       
-      // Recargar la lista para quitar la orden despachada
       cargarOrdenes();
 
       setTimeout(() => setMensaje(''), 3000);

@@ -3,7 +3,6 @@ const router = express.Router();
 const Order = require('../models/Order');
 
 // 1. CREAR UN PEDIDO (POST: /api/orders)
-// El cliente toca "Pedir" y se guarda aquí
 router.post('/', async (req, res) => {
   try {
     const { clienteNombre, productoNombre, precio } = req.body;
@@ -23,10 +22,8 @@ router.post('/', async (req, res) => {
 });
 
 // 2. OBTENER TODOS LOS PEDIDOS PENDIENTES (GET: /api/orders)
-// La pantalla de Ventas usará esto para ver qué hay que preparar
 router.get('/', async (req, res) => {
   try {
-    // Traemos solo los pendientes para no saturar la pantalla del empleado
     const ordenes = await Order.find({ estado: 'pendiente' }).sort({ createdAt: 1 });
     res.json(ordenes);
   } catch (error) {
@@ -36,7 +33,6 @@ router.get('/', async (req, res) => {
 });
 
 // 3. MARCAR PEDIDO COMO ENTREGADO/PAGADO (PUT: /api/orders/:id)
-// El empleado despacha el café y lo quita de la lista
 router.put('/:id', async (req, res) => {
   try {
     const ordenActualizada = await Order.findByIdAndUpdate(

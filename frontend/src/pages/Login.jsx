@@ -9,7 +9,7 @@ function Login() {
   const [mensaje, setMensaje] = useState('');
 
   const manejarLogin = async (e) => {
-    e.preventDefault(); // Evita que la página se recargue
+    e.preventDefault();
 
     try {
       const respuesta = await axios.post('http://localhost:3000/api/users/login', {
